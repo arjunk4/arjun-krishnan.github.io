@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PD + P Control for an AUV | Arjun Krishnan</title><meta name="description" content="A cascaded proportional-derivative and proportional controller for pitch and depth regulation of a modeled autonomous underwater vehicle.">
+<link rel="stylesheet" href="../css/styles.css">
+</head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="wordmark" href="../index.html">Arjun Krishnan</a>
+<nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="../projects.html" aria-current="page">Projects</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article class="detail">
+<div class="breadcrumb"><a href="../projects.html">Projects</a> <span aria-hidden="true">/</span> <a href="../projects.html#ai-robotics">AI and robotics</a></div>
+<div class="detail-hero">
+<div><div class="context">Model-based control project</div><h1>PD + P Control for an AUV</h1><p class="lead">A cascaded proportional-derivative and proportional controller for pitch and depth regulation of a modeled autonomous underwater vehicle.</p><p class="tech">MATLAB · Simulink · SISOTOOL</p><a class="repo" href="https://github.com/arjunk4/AUV-control">GitHub ↗</a></div>
+<div class="thumb sand"><div class="thumb-placeholder"><span class="media-icon" aria-hidden="true"></span><span>Cascaded controller / depth response<br><small>Media coming soon</small></span></div></div>
+</div>
+<div class="detail-layout"><aside class="contents" aria-label="Project sections"><h2>On this page</h2><a href="#problems">Key problems faced</a><a href="#decisions">Key design decisions</a><a href="#media">Pipeline & visualizations</a><a href="#results">Validation & results</a><a href="#learnings">Learnings & conclusions</a></aside><div class="detail-content"><section id="problems"><h2>Key problems faced</h2><ul><li>Achieve stable inner-loop pitch and outer-loop depth regulation using a decoupled six-degree-of-freedom vehicle model.</li><li>Reduce transient error and mechanical stress while maintaining accurate tracking.</li></ul></section>
+<section id="decisions"><h2>Key design decisions</h2><ul><li>Implemented an inner PD pitch loop and an outer proportional depth loop in Simulink.</li><li>Used SISOTOOL to inspect stability, pole-zero effects and transient response, then tuned the proportional and derivative gains.</li></ul></section>
+<section id="media"><h2>Pipeline & visualizations</h2><div class="media-grid"><figure class="media-slot"><div class="thumb sand"><div class="thumb-placeholder"><span class="media-icon" aria-hidden="true"></span><span>AUV dynamics and controller block diagram<br><small>Media coming soon</small></span></div></div><figcaption>AUV dynamics and controller block diagram</figcaption></figure><figure class="media-slot"><div class="thumb sand"><div class="thumb-placeholder"><span class="media-icon" aria-hidden="true"></span><span>Pole-zero and root-locus plots<br><small>Media coming soon</small></span></div></div><figcaption>Pole-zero and root-locus plots</figcaption></figure><figure class="media-slot"><div class="thumb sand"><div class="thumb-placeholder"><span class="media-icon" aria-hidden="true"></span><span>Depth and pitch response curves<br><small>Media coming soon</small></span></div></div><figcaption>Depth and pitch response curves</figcaption></figure></div></section>
+<section id="results"><h2>Validation & results</h2><ul><li>Identified the need for negative proportional gain for closed-loop stability under the model&#x27;s sign convention, and tuned the response for zero tracking error. The response plots, model and gain values will be added.</li></ul></section>
+<section id="learnings"><h2>Learnings & conclusions</h2><ul><li>Sign conventions, pole placement and interaction between inner and outer feedback loops are essential when interpreting cascaded controller behavior.</li></ul></section>
+</div></div>
+<div class="project-bottom"><a href="../projects.html#ai-robotics">← Back to AI and robotics</a></div>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><span>Arjun Krishnan</span><div class="footer-links"><a href="mailto:arjunkrsn@outlook.com">Email</a><a href="https://www.linkedin.com/in/arjun-krishnan-917060248/">LinkedIn ↗</a><a href="https://github.com/arjunk4?tab=repositories">GitHub ↗</a></div></div></footer>
+</body></html>
