@@ -166,3 +166,25 @@ figcaption {font-size:.83rem;color:var(--muted);margin-top:7px}
   .detail-content section {padding-bottom:22px;margin-bottom:23px}
 }
 @media(prefers-reduced-motion:reduce) {html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Case-study results and technical workflow */
+.detail-content .result-heading {margin:26px 0 12px;font-size:1.25rem}
+.detail-content h4 {margin:23px 0 9px;font-size:1.04rem;color:var(--ink)}
+.result-table-wrap {width:100%;overflow-x:auto;margin:16px 0 22px;border:1px solid var(--border);border-radius:9px;background:var(--paper)}
+.result-table {border-collapse:collapse;width:100%;text-align:left;font-size:.95rem;line-height:1.5;color:var(--ink)}
+.result-table caption {text-align:left;font-size:.96rem;font-weight:700;padding:13px 15px;background:var(--accent-soft);color:var(--accent-dark);border-bottom:1px solid var(--border)}
+.result-table th,.result-table td {padding:13px 15px;border-bottom:1px solid var(--border);vertical-align:top}
+.result-table thead th {font-size:.85rem;color:var(--accent-dark);background:#f0f5f3;line-height:1.4}
+.result-table tbody th {font-weight:600;min-width:145px}
+.result-table tbody tr:last-child > * {border-bottom:0}
+.result-table tbody tr:nth-child(even) {background:#f9fbfa}
+.result-table-wrap:focus-visible {outline:3px solid #338b84;outline-offset:3px}
+.media-wide {grid-column:1/-1}
+.media-wide .thumb {aspect-ratio:auto;background:#fff;display:block}
+.media-wide .thumb img {position:relative;inset:auto;width:100%;height:auto;object-fit:contain;background:white}
+.process-flow {display:grid;gap:24px;margin:20px 0 28px}
+.process-flow > div {position:relative;border:1px solid var(--border);border-left:4px solid var(--accent);padding:12px 16px;background:var(--paper);border-radius:6px;display:flex;flex-direction:column;gap:3px}
+.process-flow > div:not(:last-child)::after {content:"↓";position:absolute;bottom:-24px;left:50%;color:var(--accent);font-size:1.15rem;line-height:24px}
+.process-flow span {font-size:.9rem;color:var(--muted)}
+.source-note {font-size:.86rem;margin-top:20px}
+@media(max-width:660px) {.result-table{font-size:.9rem;min-width:480px}.result-table th,.result-table td{padding:11px 12px}.result-table tbody th{min-width:128px}}

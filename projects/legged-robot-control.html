@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Legged Robot Control &amp; Co-design | Arjun Krishnan</title><meta name="description" content="Trajectory optimization and robot dynamics for quadruped crawling, trotting and jumping, with a focus on design-aware locomotion.">
+<title>Legged Robot Control &amp; Co-design | Arjun Krishnan</title><meta name="description" content="Model-based optimal control for quadruped locomotion: reusable trajectory optimization, A1 walking validation and Go2 gait experiments.">
 <link rel="stylesheet" href="../css/styles.css">
 </head><body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -13,14 +13,77 @@
 <article class="detail">
 <div class="breadcrumb"><a href="../projects.html">Projects</a> <span aria-hidden="true">/</span> <a href="../projects.html#ai-robotics">AI and robotics</a></div>
 <div class="detail-hero">
-<div><div class="context">Stochastic Robotics Lab · Indian Institute of Science · Summer 2026</div><h1>Legged Robot Control &amp; Co-design</h1><p class="lead">Trajectory optimization and robot dynamics for quadruped crawling, trotting and jumping, with a focus on design-aware locomotion.</p><p class="tech">Python · Pinocchio · CasADi · FATROP · IPOPT · Docker</p><a class="repo repo-pending" href="https://github.com/arjunk4?tab=repositories">GitHub profile · link pending ↗</a></div>
-<div class="thumb sand"><div class="thumb-placeholder"><span class="media-icon" aria-hidden="true"></span><span>Quadruped locomotion / simulation<br><small>Media coming soon</small></span></div></div>
+<div><div class="context">Stochastic Robotics Lab · Indian Institute of Science · Summer 2026</div><h1>Legged Robot Control &amp; Co-design</h1><p class="lead">A progression from rigid-body kinematics and dynamics to contact-aware trajectory optimization for quadruped locomotion. During my summer research, I built a modular optimal-control framework and explored how gait, robot design and numerical solver structure shape feasible motion.</p><p class="tech">Python · Pinocchio · CasADi · MuJoCo · FATROP · IPOPT · Docker</p><a class="repo" href="https://github.com/arjunk4/legged_robot_control" target="_blank" rel="noopener">View GitHub repository ↗</a></div>
+<figure><a class="thumb sand" href="../images/projects/legged/base-trajectory.png" target="_blank" rel="noopener"><img src="../images/projects/legged/base-trajectory.png" alt="Floating base trajectory from a Go2 trot optimization experiment" style="object-fit:contain;background:#fff"></a><figcaption>Go2 floating-base trajectory from the repository's finite-cycle trot study.</figcaption></figure>
 </div>
-<div class="detail-layout"><aside class="contents" aria-label="Project sections"><h2>On this page</h2><a href="#problems">Key problems faced</a><a href="#decisions">Key design decisions</a><a href="#media">Pipeline & visualizations</a><a href="#results">Validation & results</a><a href="#learnings">Learnings & conclusions</a></aside><div class="detail-content"><section id="problems"><h2>Key problems faced</h2><ul><li>Find dynamically feasible motions with contact schedules, friction and kinematic reachability constraints.</li><li>Choose a tractable dynamics representation and reconstruct joint motion from desired base and foot trajectories.</li><li>Understand how morphology and goal-oriented control influence one another.</li></ul></section>
-<section id="decisions"><h2>Key design decisions</h2><ul><li>Developed shooting-based optimal-control experiments using FATROP and IPOPT and studied collocation-based methods.</li><li>Examined ETH Zurich&#x27;s TOWR formulation and implemented reduced-order single rigid-body dynamics, foot placement and kinematic tools with Pinocchio.</li><li>Defined trajectory costs around reference velocity, foot clearance, acceleration regularization and base orientation; evaluated different trajectory discretizations.</li><li>Configured the Python motion-planning code in Docker and GitHub to support reuse across computers.</li><li>Reviewed morphology–control co-design methods and developed a system diagram and a research direction for quadruped design optimization.</li></ul></section>
-<section id="media"><h2>Pipeline & visualizations</h2><div class="media-grid"><figure class="media-slot"><div class="thumb sand"><div class="thumb-placeholder"><span class="media-icon" aria-hidden="true"></span><span>Trajectory optimization pipeline<br><small>Media coming soon</small></span></div></div><figcaption>Trajectory optimization pipeline</figcaption></figure><figure class="media-slot"><div class="thumb sand"><div class="thumb-placeholder"><span class="media-icon" aria-hidden="true"></span><span>Quadruped simulation<br><small>Media coming soon</small></span></div></div><figcaption>Quadruped simulation</figcaption></figure><figure class="media-slot"><div class="thumb sand"><div class="thumb-placeholder"><span class="media-icon" aria-hidden="true"></span><span>Footstep and center-of-mass trajectories<br><small>Media coming soon</small></span></div></div><figcaption>Footstep and center-of-mass trajectories</figcaption></figure><figure class="media-slot"><div class="thumb sand"><div class="thumb-placeholder"><span class="media-icon" aria-hidden="true"></span><span>Locomotion videos<br><small>Media coming soon</small></span></div></div><figcaption>Locomotion videos</figcaption></figure></div></section>
-<section id="results"><h2>Validation & results</h2><ul><li>Obtained locomotion routines visualized in Meshcat. Trajectory plots, contact forces, solver comparisons and simulation videos will be added.</li></ul></section>
-<section id="learnings"><h2>Learnings & conclusions</h2><ul><li>Model fidelity and numerical tractability are important trade-offs. The design of the robot affects feasible motion and therefore the controller&#x27;s optimization problem.</li></ul></section>
+<div class="detail-layout"><aside class="contents" aria-label="Project sections"><h2>On this page</h2><a href="#problems">Key problems faced</a><a href="#decisions">Key design decisions</a><a href="#media">Pipeline & visualizations</a><a href="#results">Validation & results</a><a href="#learnings">Learnings & conclusions</a></aside><div class="detail-content"><section id="problems">
+<h2>Key problems faced</h2>
+<p>The objective was to develop a model-based framework for finding feasible robot motion and to understand how its morphology and actuation influence locomotion. Legged robots pose a particularly difficult optimal control problem: their floating base is unactuated, and the dynamics change whenever feet make or break contact with the ground.</p>
+<ul>
+<li><strong>Robot modeling:</strong> Access consistent kinematic and dynamic quantities, joint limits, contact frames and robot geometry across different robot descriptions.</li>
+<li><strong>Contact-dependent dynamics:</strong> Produce motion that respects stance-foot constraints, nonnegative normal reactions, friction bounds and swing-foot clearance.</li>
+<li><strong>Numerical tractability:</strong> Balance the lower computational cost of reduced-order models with the greater fidelity of full floating-base dynamics, and understand the effect of problem structure on nonlinear solver convergence.</li>
+<li><strong>Simulation validation:</strong> Reconstruct full-body reference motion from reduced state trajectories, transfer states between Pinocchio and MuJoCo, and distinguish planned motion from feedback-controlled execution.</li>
+<li><strong>Design-aware locomotion:</strong> Establish a reusable pipeline in which changes to physical parameters, geometry or gait requirements can be evaluated through the resulting feasible trajectories.</li>
+</ul></section>
+<section id="decisions">
+<h2>Key design decisions</h2>
+<p>I approached the problem incrementally rather than starting with a complex whole-body gait optimizer.</p>
+<h3 class="result-heading">May — Robot modeling and modular optimal control</h3>
+<ul>
+<li><strong>Kinematics first:</strong> Implemented UR5 forward and inverse kinematics and a pick-and-place visualization as a starting point for understanding robot configurations, frame poses, and nonlinear optimization.</li>
+<li><strong>Reusable software architecture:</strong> Separated robot modeling, kinematics/dynamics, running and terminal costs, constraints, transcription and solver interfaces. Pinocchio supplied rigid-body quantities such as Jacobians, mass matrices and inverse dynamics; the abstraction allowed the same optimization concepts to be applied to different robot models.</li>
+<li><strong>Reproducibility:</strong> Organized robot descriptions and meshes, created a Docker environment with the robotics dependencies, and integrated MuJoCo alongside Pinocchio for trajectory playback and simulation checks. Wrote verification scripts for model loading, URDF/MJCF compatibility and state transfer.</li>
+</ul>
+<h3 class="result-heading">June — Reduced-order walking and simulation feedback</h3>
+<ul>
+<li><strong>Contact schedule and references:</strong> Used a predefined sequence of stance and swing phases with a linear inverted pendulum model (LIPM) reference generator, supplying center-of-mass and swing-foot reference motion.</li>
+<li><strong>Reduced-order OCP:</strong> Formulated horizontal center-of-mass and center-of-pressure motion with explicit per-foot contact forces in CasADi. Enforced discrete dynamics, positive normal forces, friction bounds, zero swing-foot reactions, and total vertical force equal to body weight; tracked the reference while regularizing control and reaction forces. Solved the resulting nonlinear program with IPOPT.</li>
+<li><strong>Full-body reconstruction:</strong> Used foot kinematics to reconstruct joint configurations, converting quaternion conventions between Pinocchio and MuJoCo. The A1 feedback script combines joint-space tracking with base position/velocity and swing-foot feedback to investigate simulation execution.</li>
+</ul>
+<h3 class="result-heading">July — Full-body Go2 jumping and trotting experiments</h3>
+<p>The repository also contains Go2 gait experiments in separate research code directories. These extend the reduced-order approach to full robot dynamics; the specific division of individual and collaborative contributions will be clarified separately.</p>
+<ul>
+<li><strong>Jumping:</strong> Formulated three phases (push-off, flight, and landing preparation) using contact-constrained dynamics during push-off and unconstrained dynamics during flight/landing preparation. Used a stationary-torque quadratic program as an initial guess, discrete rigid-body dynamics, joint and actuator limits, and terminal objectives. The last phase prepares for landing; the formulation is not an impact or post-landing simulation.</li>
+<li><strong>Trotting:</strong> Optimized joint torque and ground-reaction forces directly. Instead of requiring stance anchors to be known before solving, modeled the generalized contact force as J<sup>T</sup>f and enforced stance-foot position and velocity equalities relative to each phase's starting configuration. Used constraints and costs for foot clearance, friction, base height/orientation, forward velocity, posture and regularization.</li>
+<li><strong>Solver structure:</strong> Used FATROP for a finite sequence of stride cycles starting from rest; compared with an IPOPT formulation optimizing a single periodic cycle with a terminal-to-initial state matching constraint (adjusted by stride displacement). The repository documents why the additional loop-closure coupling is incompatible with the manually specified chain structure used by FATROP in these experiments.</li>
+</ul>
+</section>
+<section id="media">
+<h2>Pipeline &amp; visualizations</h2>
+<p>The modular workflow separates the robot's physical model, the motion-planning problem and validation.</p>
+<div class="process-flow" aria-label="Trajectory optimization workflow">
+<div><strong>Robot model</strong><span>URDF / MJCF · Pinocchio · geometry, kinematics and dynamics</span></div>
+<div><strong>Reference generation</strong><span>Contact phases · desired velocity · COM and foot trajectories</span></div>
+<div><strong>Optimal control formulation</strong><span>State and input variables · dynamics, contact constraints and costs</span></div>
+<div><strong>Transcription and solution</strong><span>Multiple shooting · CasADi automatic differentiation · IPOPT / FATROP</span></div>
+<div><strong>Trajectory analysis and validation</strong><span>Joint and base motion · reaction forces · Meshcat playback / MuJoCo feedback tests</span></div>
+</div>
+<div class="media-grid">
+<figure class="media-slot media-wide"><a class="thumb sand" href="../images/projects/legged/contact-forces.png" target="_blank" rel="noopener"><img src="../images/projects/legged/contact-forces.png" alt="Optimized stance contact forces during the Go2 finite-cycle trot" loading="lazy"></a><figcaption>Repository experiment: stance reaction forces across the alternating diagonal contact phases (10 steps per phase).</figcaption></figure>
+<figure class="media-slot media-wide"><a class="thumb sand" href="../images/projects/legged/speed-tracking.png" target="_blank" rel="noopener"><img src="../images/projects/legged/speed-tracking.png" alt="Forward speed tracking error comparison from the finite-cycle discretization study" loading="lazy"></a><figcaption>Repository experiment: forward-speed tracking error as the number of shooting steps per phase is varied at a fixed time step.</figcaption></figure>
+</div>
+</section>
+<section id="results">
+<h2>Validation &amp; results</h2>
+<p><strong>Initial framework:</strong> Implemented separate verification scripts for robot model imports, kinematic and contact-frame checks, reference generation, CasADi walking optimization, and Pinocchio–MuJoCo integration. The A1 flat-ground feedback script produces base and joint reference trajectories, runs a torque-feedback simulation and reports tracking metrics. Numerical closed-loop performance will be documented once the experiment records are available.</p>
+<h3 class="result-heading">Go2 gait experiments</h3>
+<p>The repository's trotting code and saved experimental outputs provide quantitative evidence of the full-body trajectory optimization. In the finite-cycle study, each half-cycle lasts N × 0.01 seconds, with three complete cycles optimized from rest and a target forward velocity of 0.30 m/s.</p>
+<div class="result-table-wrap" tabindex="0" role="region" aria-label="Selected finite-cycle trot results — repository experiment"><table class="result-table"><caption>Selected finite-cycle trot results — repository experiment</caption><thead><tr><th scope="col">Steps / half-cycle</th><th scope="col">Frequency (Hz)</th><th scope="col">Mean speed (m/s)</th><th scope="col">Speed RMSE (m/s)</th><th scope="col">Solve time (s)</th></tr></thead><tbody><tr><th scope="row">10</th><td>5.00</td><td>0.254</td><td>0.081</td><td>74.5</td></tr><tr><th scope="row">15</th><td>3.33</td><td>0.265</td><td>0.067</td><td>153.7</td></tr><tr><th scope="row">18</th><td>2.78</td><td>0.268</td><td>0.062</td><td>226.4</td></tr></tbody></table></div>
+<p>Across the eight completed cases, increasing the phase duration at fixed time step reduced RMS forward-speed error, but increased solve time; changing the number of steps also changes the gait frequency, so this is not a pure discretization-accuracy comparison. At 17 steps the solver failed; cases 19 and 20 were incomplete in the recorded study. These are offline optimized trajectory results, not closed-loop tracking or hardware tests.</p>
+<p>The Go2 jumping example includes a FATROP OCP, a stationary-torque warm start, plotting scripts and Meshcat replay. Further quantitative jumping results and individual experiment details can be added from the project handoff.</p>
+</section>
+<section id="learnings">
+<h2>Learnings &amp; conclusions</h2>
+<ul>
+<li><strong>Model fidelity versus tractability:</strong> A reduced-order model can make motion generation approachable, while full-body dynamics are necessary to investigate joint-level actuation, contact force and dynamic feasibility.</li>
+<li><strong>Contact is central:</strong> Choosing a force-based dynamics formulation with explicit no-slip constraints avoids assuming that the location of a future stance foot is known in advance.</li>
+<li><strong>Solver choice follows formulation:</strong> Stage-local dynamics continuity permits structured finite-horizon algorithms; a hard periodic closing constraint introduces additional cross-horizon coupling.</li>
+<li><strong>Validation is a separate problem:</strong> A kinematic animation, a feasible optimized trajectory and stable contact-rich feedback execution demonstrate different levels of evidence. Simulation and hardware verification must be treated separately.</li>
+<li><strong>Co-design direction:</strong> This modular workflow provides a foundation for examining how geometry, mass distribution, actuation limits and task objectives affect the reachable behaviors of a robot.</li>
+</ul>
+<p class="source-note">Based on the <a href="https://github.com/arjunk4/legged_robot_control">legged_robot_control repository</a>, May–July 2026 commit history, code and recorded experiment results. Further contribution and validation details will be added as the project documentation is expanded.</p>
+</section>
 </div></div>
 <div class="project-bottom"><a href="../projects.html#ai-robotics">← Back to AI and robotics</a></div>
 </article>
