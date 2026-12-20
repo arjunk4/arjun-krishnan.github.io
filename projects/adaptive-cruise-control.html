@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Adaptive Cruise Control &amp; Automatic Steering | Arjun Krishnan</title><meta name="description" content="Vehicle control project focused on adaptive longitudinal speed and distance regulation alongside automatic steering.">
+<title>Adaptive Cruise Control &amp; Automatic Steering | Arjun Krishnan</title><meta name="description" content="Model-based vehicle control simulator integrating adaptive cruise control with automatic lane-centering.">
 <link rel="stylesheet" href="../css/styles.css">
 </head><body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -13,14 +13,14 @@
 <article class="detail">
 <div class="breadcrumb"><a href="../projects.html">Projects</a> <span aria-hidden="true">/</span> <a href="../projects.html#ai-robotics">AI and robotics</a></div>
 <div class="detail-hero">
-<div><div class="context">Vehicle control project</div><h1>Adaptive Cruise Control &amp; Automatic Steering</h1><p class="lead">Vehicle control project focused on adaptive longitudinal speed and distance regulation alongside automatic steering.</p><p class="tech">Longitudinal control · Lateral control</p><a class="repo repo-pending" href="https://github.com/arjunk4?tab=repositories">GitHub profile · link pending ↗</a></div>
+<div><div class="context">Vehicle control project</div><h1>Adaptive Cruise Control &amp; Automatic Steering</h1><p class="lead">Model-based vehicle control simulator integrating adaptive cruise control with automatic lane-centering.</p><p class="tech">MATLAB · Simulink · Stateflow · PID · CAN 2.0B</p><a class="repo repo-pending" href="https://github.com/arjunk4?tab=repositories">GitHub profile · link pending ↗</a></div>
 <div class="thumb ice"><div class="thumb-placeholder"><span class="media-icon" aria-hidden="true"></span><span>Control architecture / vehicle response<br><small>Media coming soon</small></span></div></div>
 </div>
 <div class="detail-layout"><aside class="contents" aria-label="Project sections"><h2>On this page</h2><a href="#problems">Key problems faced</a><a href="#decisions">Key design decisions</a><a href="#media">Pipeline & visualizations</a><a href="#results">Validation & results</a><a href="#learnings">Learnings & conclusions</a></aside><div class="detail-content"><section id="problems"><h2>Key problems faced</h2><ul><li>Maintain desired speed or following distance as traffic conditions vary.</li><li>Coordinate lateral steering with longitudinal control and evaluate closed-loop behavior.</li></ul></section>
-<section id="decisions"><h2>Key design decisions</h2><p class="placeholder-text">Controller architecture, implementation choices and rationale will be added.</p></section>
+<section id="decisions"><h2>Key design decisions</h2><ul><li>Used model-based design in Simulink with a bicycle model representing vehicle dynamics.</li><li>Implemented manual, position and velocity control modes using Stateflow, with PID feedback for adaptive cruise control and automatic lane-centering.</li><li>Implemented CAN 2.0B communication to render other users in the simulator and used CANalyzer to isolate bus issues.</li></ul></section>
 <section id="media"><h2>Pipeline & visualizations</h2><div class="media-grid"><figure class="media-slot"><div class="thumb ice"><div class="thumb-placeholder"><span class="media-icon" aria-hidden="true"></span><span>Controller block diagram<br><small>Media coming soon</small></span></div></div><figcaption>Controller block diagram</figcaption></figure><figure class="media-slot"><div class="thumb ice"><div class="thumb-placeholder"><span class="media-icon" aria-hidden="true"></span><span>Tracking and response plots<br><small>Media coming soon</small></span></div></div><figcaption>Tracking and response plots</figcaption></figure></div></section>
-<section id="results"><h2>Validation & results</h2><p class="placeholder-text">Experimental conditions, measured results and comparison plots will be added.</p></section>
-<section id="learnings"><h2>Learnings & conclusions</h2><p class="placeholder-text">Project-specific findings and limitations will be documented after the supporting results are added.</p></section>
+<section id="results"><h2>Validation & results</h2><ul><li>Demonstrated integrated adaptive cruise control with automatic lane-steering at simulated speeds of 60 mph.</li><li>Controller gains, tracking plots and test scenarios will be added when available.</li></ul></section>
+<section id="learnings"><h2>Learnings & conclusions</h2><ul><li>Mode switching, feedback control and vehicle dynamics must be integrated to evaluate behavior of the complete simulated system.</li><li>Communication debugging is an important part of validating a multi-user control simulator; simulation results do not establish real-vehicle road readiness.</li></ul></section>
 </div></div>
 <div class="project-bottom"><a href="../projects.html#ai-robotics">← Back to AI and robotics</a></div>
 </article>
